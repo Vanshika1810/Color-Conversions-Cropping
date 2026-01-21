@@ -1,0 +1,42 @@
+import cv2
+
+# Step 1: Load Image
+image = cv2.imread("input.jpg")
+
+if image is None:
+    print("Error: Image not found")
+    exit()
+
+# Step 2: Color Conversions
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+# Step 3: Cropping (y1:y2, x1:x2)
+# Crop center region
+height, width = image.shape[:2]
+
+x1 = width // 4
+y1 = height // 4
+x2 = 3 * width // 4
+y2 = 3 * height // 4
+
+cropped = image[y1:y2, x1:x2]
+
+# Step 4: Display Images
+cv2.imshow("Original Image", image)
+cv2.imshow("Grayscale Image", gray)
+cv2.imshow("HSV Image", hsv)
+cv2.imshow("RGB Image", rgb)
+cv2.imshow("Cropped Image", cropped)
+
+# Step 5: Save Output Images
+cv2.imwrite("gray.jpg", gray)
+cv2.imwrite("hsv.jpg", hsv)
+cv2.imwrite("cropped.jpg", cropped)
+
+print("Images saved successfully!")
+
+# Step 6: Exit
+cv2.waitKey(0)
+cv2.destroyAllWindows()
